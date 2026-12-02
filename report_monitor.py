@@ -125,7 +125,7 @@ SCRAPE_SOURCES = [
 # -----------------------------
 
 STATIC_LINK_SOURCES = [
-    {"label": "PwC Healthcare", "url": "https://www.pwc.com/kr/ko/industry/healthcare.html",
+    {"label": "PwC Healthcare", "url": "https://www.pwc.com/kr/ko/insights.html",
      "note": "페이지에 개별 보고서 목록이 없어 바로가기만 제공합니다."},
     {"label": "Deloitte 제약·바이오", "url": "https://www.deloitte.com/kr/ko/Industries/life-sciences.html",
      "note": "자바스크립트 렌더링 페이지라 바로가기만 제공합니다."},
