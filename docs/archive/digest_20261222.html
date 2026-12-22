@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이오의약품 대시보드 - 2026-12-22</title>
+
+<style>
+  :root { --accent:#2563eb; --bg:#f7f8fa; --card:#ffffff; --text:#1f2430; --muted:#6b7280; --border:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  .page-header { max-width:1400px; margin:0 auto; padding:28px 20px 0; }
+  .page-header h1 { font-size:22px; margin:0 0 6px; }
+  .page-header .meta { color:var(--muted); font-size:13px; }
+  .page-header .meta a { color:var(--accent); text-decoration:none; }
+  .dashboard { max-width:1400px; margin:0 auto; padding:20px 20px 80px;
+               display:grid; grid-template-columns: 1.5fr 1fr; gap:20px; align-items:start; }
+  @media (max-width: 900px) { .dashboard { grid-template-columns: 1fr; } }
+  .col { display:flex; flex-direction:column; gap:20px; min-width:0; }
+
+  /* 공통 카드 스타일 (뉴스/보고서/허가 패널 모두 공유) */
+  .group, .side-panel { background:var(--card); border:1px solid var(--border); border-radius:10px;
+           padding:16px 18px; margin-bottom:16px; }
+  .side-panel { margin-bottom:0; }
+  .group h2 { font-size:16px; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; }
+  .group h2 .count { font-weight:400; color:var(--muted); font-size:13px; }
+  .item { padding:10px 0; border-top:1px solid var(--border); }
+  .item:first-child { border-top:none; padding-top:0; }
+  .item a.title { font-size:14.5px; font-weight:600; color:var(--text); text-decoration:none; }
+  .item a.title:hover { color:var(--accent); }
+  .item .sub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .item .translated { font-size:13px; color:#0d6b3f; margin-top:4px; }
+  .item .summary { font-size:13px; color:#374151; margin-top:6px; background:#f3f4f6;
+                    border-radius:6px; padding:8px 10px; }
+  .tag { display:inline-block; background:#eef2ff; color:var(--accent); border-radius:5px;
+         padding:1px 6px; font-size:11px; font-weight:600; }
+  .tagrow { margin-bottom:4px; }
+  .priority-item { background:#fffbeb; margin:0 -10px; padding:10px 10px; border-radius:8px; border-top:none; }
+  .priority-item:first-child { padding-top:10px; }
+  .priority-badge { display:inline-block; background:#fef3c7; color:#92400e; border-radius:5px;
+                     padding:1px 6px; font-size:11px; font-weight:700; margin-left:4px; }
+  .empty { color:var(--muted); font-size:13px; }
+  .panel-header { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 14px; }
+  .panel-header h2 { font-size:18px; margin:0; }
+  .panel-count { color:var(--muted); font-size:13px; }
+
+  /* 보고서/허가 패널 전용 */
+  .src-block { margin-bottom:16px; }
+  .src-block:last-child { margin-bottom:0; }
+  .src-block h3 { font-size:13px; color:var(--muted); margin:0 0 8px; text-transform:uppercase;
+                  letter-spacing:.02em; border-bottom:1px solid var(--border); padding-bottom:6px;
+                  display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .src-item { padding:6px 0; font-size:13.5px; }
+  .src-item a { color:var(--text); text-decoration:none; font-weight:500; }
+  .src-item a:hover { color:var(--accent); }
+  .new-badge { display:inline-block; background:#fee2e2; color:#dc2626; font-size:10px; font-weight:700;
+               border-radius:4px; padding:1px 5px; margin-left:5px; vertical-align:middle; }
+  .date-tag { color:var(--muted); font-size:11.5px; margin-left:4px; }
+  .quicklink-note { color:var(--muted); font-size:11.5px; margin-top:2px; }
+  .quicklink-inline { color:var(--accent); font-size:11px; font-weight:600; text-transform:none;
+                      letter-spacing:normal; text-decoration:none; white-space:nowrap; }
+  .quicklink-inline:hover { text-decoration:underline; }
+
+  footer { margin-top:32px; color:var(--muted); font-size:12px; text-align:center; }
+  footer a { color:var(--accent); }
+</style>
+
+</head>
+<body>
+  <div class="page-header">
+    <h1>바이오의약품 대시보드</h1>
+    <div class="meta">2026-12-22 업데이트 · <a href="archive/">지난 뉴스클리핑 다이제스트 보기</a></div>
+  </div>
+  <div class="dashboard">
+    <div class="col">
+      <div class="panel-header"><h2>📰 뉴스클리핑</h2><span class="panel-count">총 3건</span></div>
+<div class="group">
+<div class="item">
+<div class="tagrow"><span class="tag">clinical trial</span></div>
+<a class="title" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNaHNtTWhNZjNyY1ZvNkFNX0dOZ1BmQUlEbHlnSG1yUEdrcHU1Ql9SSkI1aFJyWVlYSXJ2TUt6MUt6cGstRUlrN2RwdHRKMnVuZkdpQlRENDU3V1RqYVdCb2M1ZE9SbnNuVXZlcVBWZGd4ek9PeG95RnpZMG5RaVA1TUZwLUpYenExNHMyMl9rTjVtczhSbUwtU3VPU1lOUEhjVG04dlNB?oc=5" target="_blank" rel="noopener">Viszerales Fettgewebe: Neuartiger Wirkstoff induziert Apoptose von Adipozyten</a>
+<div class="sub">2026-12-21 17:56 UTC · mgb-medizin.de · 독일</div>
+<div class="translated">🇰🇷 내장 지방 조직: 새로운 활성 성분이 지방 세포의 세포 사멸을 유도합니다</div>
+</div>
+<div class="item">
+<div class="tagrow"><span class="tag">clinical trial</span></div>
+<a class="title" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOM05VRVZfWUt0M1hOeWZ1Vl9haGk0QnFpSmRjbjM1WjBpUGkxQ2tXSEhIUVVpVG9ibzQxSGd1dDh6blNVVlBCamxWdkRtVHdVQkxkNW40MjhhOHFZZlpBLW1zNWJTOFpYMXRpY0VCX0lBQ3FZRUtLb0FjdG10UEwxeVpMbm9wYmtUcWxHanJaSmd0MWExMEpxazBGandscGl6VWZ3c25fMXcyN0xqMHEwLUljQ083clk?oc=5" target="_blank" rel="noopener">Nuclidium and Siemens Healthineers establish Copper-61 supply partnership</a>
+<div class="sub">2026-12-21 15:38 UTC · VC Magazin · 독일</div>
+<div class="translated">🇰🇷 Nuclidium과 Siemens Healthineers가 Copper-61 공급 파트너십 체결</div>
+</div>
+<div class="item">
+<div class="tagrow"><span class="tag">clinical trial</span></div>
+<a class="title" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQYlVxbHVtWlhCM1pjaS01QTZQeTl2VVdQMVB1ZWxrM1hNWE5LaVNrcEx5d1MxZ1hjUUJIek9tT3Uwdkd1VFBmS0xnMEUyZk1OVk9iT212MmFnVTBkNXl5YmJlUEwtYWRvR0hqUEExYjZGQ0t4U1lnbU9NN1FIbUw0Qzlac0RpYlphNEFNM3l0REdDOVZySTZfZk1fUjhUOFdaLVhxdm1Hd0xMTElqNFpEenU5QnIxcW4tTF8tZURRdlBJbUdrdy1YcXVWbFFuMGRzazJxNFI0LTBDVDNYOEVEbnZRZnJZQQ?oc=5" target="_blank" rel="noopener">Marvel Biosciences gründet australische Tochtergesellschaft zur Beschleunigung der MB-204-Studien</a>
+<div class="sub">2026-12-21 12:13 UTC · Investing.com Deutsch · 독일</div>
+<div class="translated">🇰🇷 Marvel Biosciences, MB-204 시험 가속화를 위해 호주 자회사 설립</div>
+</div>
+</div>
+    </div>
+    <div class="col">
+      <div class="side-panel">
+        <div class="panel-header"><h2>📑 보고서 모니터링</h2></div>
+<div class="src-block">
+<h3>IQVIA Institute</h3>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/2025-indicators-of-progress-for-advancing-health-globally" target="_blank" rel="noopener">2025 Indicators of Progress for Advancing Health Globally</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/2025-indicators-of-progress-for-the-life-sciences-sector" target="_blank" rel="noopener">2025 Indicators of Progress for the Life Sciences Sector</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/a-new-look-at-biopharmaceutical-blockbusters" target="_blank" rel="noopener">A New Look at Biopharmaceutical Blockbusters</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/achieving-car-t-cell-therapy-health-system-readiness" target="_blank" rel="noopener">Achieving CAR T-cell Therapy Health System Readiness</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/advancing-equitable-and-timely-access-to-personalized-oncology-therapies-middle-east-and-africa" target="_blank" rel="noopener">Advancing Equitable and Timely Access to Personalized Oncology Therapies: Middle East and Africa</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/advancing-evidence-based-academic-research-2025" target="_blank" rel="noopener">Advancing Evidence-Based Academic Research 2025</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/advancing-precision-oncology" target="_blank" rel="noopener">Advancing Precision Oncology</a></div>
+<div class="src-item"><a href="https://www.iqvia.com/insights/the-iqvia-institute/reports-and-publications/reports/americas-greatness-in-the-biopharmaceutical-sector" target="_blank" rel="noopener">America's Greatness in the Biopharmaceutical Sector</a></div>
+</div>
+<div class="src-block">
+<h3>Evaluate Thought Leadership</h3>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/ai-evaluation-checklist-pharma/" target="_blank" rel="noopener">InfographicDecember 7, 2026AI evaluation checklist for pharma teamsDiscover</a> <span class="date-tag">2026-12-07</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/world-preview-2026/" target="_blank" rel="noopener">Report/eBookJune 23, 2026World Preview 2026: Big Drugs. Bigger Questions.Discover</a> <span class="date-tag">2026-06-23</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/evaluate-omnium-ptrs-white-paper/" target="_blank" rel="noopener">Evaluate Omnium: Validated Drug Pipeline Success Forecast</a> <span class="date-tag">2026-12-15</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/due-diligence-forecasting-case-study/" target="_blank" rel="noopener">Due Diligence Forecasting: How Evaluate Supported an Oncology Acquisition Bid</a> <span class="date-tag">2026-12-11</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/transforming-pharma-rd/" target="_blank" rel="noopener">Transforming Pharma R&amp;D</a> <span class="date-tag">2026-12-02</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/post-esmo-2026-sample-report/" target="_blank" rel="noopener">Post-ESMO 2026 Sample Report</a> <span class="date-tag">2026-11-10</span></div>
+<div class="src-item"><a href="https://www.evaluate.com/thought-leadership/q4-2026-pharma-catalyst-outlook-report/" target="_blank" rel="noopener">Five Catalysts to Watch in Q4 2026</a> <span class="date-tag">2026-11-04</span></div>
+</div>
+<div class="src-block"><h3>바로가기 (자동 수집 불가)</h3>
+<div class="src-item quicklink"><a href="https://www.pwc.com/kr/ko/insights.html" target="_blank" rel="noopener">PwC Healthcare →</a><div class="quicklink-note">페이지에 개별 보고서 목록이 없어 바로가기만 제공합니다.</div></div>
+<div class="src-item quicklink"><a href="https://www.deloitte.com/kr/ko/Industries/life-sciences.html" target="_blank" rel="noopener">Deloitte 제약·바이오 →</a><div class="quicklink-note">자바스크립트 렌더링 페이지라 바로가기만 제공합니다.</div></div>
+<div class="src-item quicklink"><a href="https://www.iqvia.com/insights/points-of-view" target="_blank" rel="noopener">IQVIA Points of View →</a><div class="quicklink-note">자바스크립트 렌더링 페이지라 바로가기만 제공합니다.</div></div>
+<div class="src-item quicklink"><a href="https://www.bcg.com/search?q=&amp;f3=00000184-8641-d1ac-a9ef-c7d178680000&amp;f7=00000171-f17b-d394-ab73-f3fbae0d0000&amp;s=1" target="_blank" rel="noopener">BCG Insights →</a><div class="quicklink-note">사이트가 자동 접근을 차단해 바로가기만 제공합니다.</div></div>
+<div class="src-item quicklink"><a href="https://www.nifds.go.kr/brd/m_18/list.do" target="_blank" rel="noopener">식품의약품안전평가원(NIFDS) →</a><div class="quicklink-note">사이트가 자동 접근을 차단해 바로가기만 제공합니다.</div></div>
+</div>
+      </div>
+      <div class="side-panel">
+        <div class="panel-header"><h2>✅ 허가 모니터링</h2></div>
+<div class="src-block">
+<h3>FDA CBER (생물학적제제) <a class="quicklink-inline" href="https://www.fda.gov/vaccines-blood-biologics/news-events-biologics/whats-new-biologics" target="_blank" rel="noopener">바로가기 →</a></h3>
+<p class="empty">최근 수집된 항목이 없습니다.</p>
+</div>
+<div class="src-block">
+<h3>FDA CDER <a class="quicklink-inline" href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=reportsSearch.process" target="_blank" rel="noopener">바로가기 →</a></h3>
+<p class="empty">최근 수집된 항목이 없습니다.</p>
+</div>
+<div class="src-block">
+<h3>EU 신규 허가 (Community Register) <a class="quicklink-inline" href="https://ec.europa.eu/health/documents/community-register/html/reg_last.htm" target="_blank" rel="noopener">바로가기 →</a></h3>
+<div class="src-item"><a href="https://ec.europa.eu/health/documents/community-register/html/reg_last.htm" target="_blank" rel="noopener">Foundayo</a> <span class="date-tag">2026-12-14</span></div>
+<div class="src-item"><a href="https://ec.europa.eu/health/documents/community-register/html/reg_last.htm" target="_blank" rel="noopener">Neuzafy</a> <span class="date-tag">2026-12-11</span></div>
+<div class="src-item"><a href="https://ec.europa.eu/health/documents/community-register/html/reg_last.htm" target="_blank" rel="noopener">Fovlussea</a> <span class="date-tag">2026-12-09</span></div>
+<div class="src-item"><a href="https://ec.europa.eu/health/documents/community-register/html/reg_last.htm" target="_blank" rel="noopener">Yuviwel</a> <span class="date-tag">2026-12-09</span></div>
+</div>
+<div class="src-block">
+<h3>국내 생물의약품 허가 <a class="quicklink-inline" href="https://nedrug.mfds.go.kr/searchDrug?sort=&amp;sortOrder=false&amp;searchYn=true&amp;ExcelRowdata=&amp;page=1&amp;searchDivision=detail&amp;itemName=&amp;itemEngName=&amp;entpName=&amp;entpEngName=&amp;ingrName1=&amp;ingrName2=&amp;ingrName3=&amp;ingrEngName=&amp;itemSeq=&amp;stdrCodeName=&amp;atcCodeName=&amp;indutyClassCode=C0&amp;sClassNo=&amp;narcoticKindCode=&amp;cancelCode=&amp;etcOtcCode=&amp;makeMaterialGb=&amp;searchConEe=AND&amp;eeDocData=&amp;searchConUd=AND&amp;udDocData=&amp;searchConNb=AND&amp;nbDocData=&amp;startPermitDate=2026-11-22&amp;endPermitDate=2026-12-22" target="_blank" rel="noopener">바로가기 →</a></h3>
+<p class="empty">최근 30일 내 허가 항목이 없습니다.</p>
+</div>
+<div class="src-block">
+<h3>국내 첨단바이오의약품 허가 <a class="quicklink-inline" href="https://nedrug.mfds.go.kr/searchDrug?sort=&amp;sortOrder=false&amp;searchYn=true&amp;ExcelRowdata=&amp;page=1&amp;searchDivision=detail&amp;itemName=&amp;itemEngName=&amp;entpName=&amp;entpEngName=&amp;ingrName1=&amp;ingrName2=&amp;ingrName3=&amp;ingrEngName=&amp;itemSeq=&amp;stdrCodeName=&amp;atcCodeName=&amp;indutyClassCode=J0&amp;sClassNo=&amp;narcoticKindCode=&amp;cancelCode=&amp;etcOtcCode=&amp;makeMaterialGb=&amp;searchConEe=AND&amp;eeDocData=&amp;searchConUd=AND&amp;udDocData=&amp;searchConNb=AND&amp;nbDocData=&amp;startPermitDate=2026-11-22&amp;endPermitDate=2026-12-22" target="_blank" rel="noopener">바로가기 →</a></h3>
+<p class="empty">최근 30일 내 허가 항목이 없습니다.</p>
+</div>
+<div class="src-block">
+<h3>PMDA (일본) <a class="quicklink-inline" href="https://www.pmda.go.jp/0017.html" target="_blank" rel="noopener">바로가기 →</a></h3>
+<div class="src-item"><a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0040.html" target="_blank" rel="noopener">PMDA 신의약품 승인목록</a><div class="quicklink-note">최근 갱신 없음</div></div>
+<div class="src-item"><a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/ctp/0018.html" target="_blank" rel="noopener">PMDA 신재생의료등제품 승인목록</a> <span class="new-badge">갱신됨</span><div class="quicklink-note">첨부파일이 갱신되었습니다 (2026-12-21) - 클릭해서 확인하세요</div></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <footer>매일 자동 수집 · 뉴스: Google News RSS · 보고서/허가: 각 기관 공식 페이지</footer>
+</body>
+</html>
